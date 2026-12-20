@@ -1,0 +1,668 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALFOX AI</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#212121;color:#eee;font-family:Arial,sans-serif}
+button,textarea,select{font:inherit}
+.app{display:flex;height:100vh;overflow:hidden}
+
+.sidebar{width:260px;background:#171717;padding:16px 12px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:10px;padding:8px;font-size:20px;font-weight:bold}
+.brand img{width:34px;height:34px;object-fit:contain}
+.side-button{width:100%;background:transparent;color:#eee;border:1px solid #444;border-radius:9px;padding:11px;margin-top:12px;cursor:pointer;text-align:left}
+.side-button:hover,.history-row:hover{background:#303030}
+.history-heading{color:#999;font-size:13px;margin:23px 8px 9px}
+.history-list{overflow-y:auto;flex:1}
+.history-row{display:flex;align-items:center;gap:3px;padding:4px;border-radius:8px;position:relative;margin-bottom:3px}
+.history-row.active{background:#343434}
+.history-title{flex:1;min-width:0;padding:8px 5px;cursor:pointer;font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.more-button{background:transparent;border:0;color:#bbb;cursor:pointer;padding:6px 8px;font-size:19px}
+.chat-menu{position:absolute;right:5px;top:38px;width:175px;background:#292929;border:1px solid #484848;border-radius:10px;padding:5px;z-index:100;box-shadow:0 8px 25px #0008}
+.chat-menu button{display:block;width:100%;background:transparent;color:#eee;border:0;padding:10px;border-radius:7px;cursor:pointer;text-align:left;font-size:13px}
+.chat-menu button:hover{background:#414141}
+.delete-option{color:#ff7777!important}
+
+.main{flex:1;min-width:0;position:relative;display:flex;flex-direction:column}
+.topbar{height:55px;display:flex;align-items:center;padding:0 22px;border-bottom:1px solid #333;font-weight:bold;flex-shrink:0}
+.chat-screen{flex:1;display:flex;flex-direction:column;min-height:0;position:relative}
+.messages{flex:1;width:100%;overflow-y:auto;padding:25px 18px 150px}
+.message{max-width:780px;width:100%;margin:0 auto 25px;line-height:1.65;overflow-wrap:anywhere}
+.message.user{background:#303030;border-radius:16px;padding:12px 17px;width:fit-content;max-width:700px;margin-left:auto;white-space:pre-wrap}
+.message pre{max-width:100%;overflow-x:auto;background:#111;padding:15px;border-radius:10px}
+.message code{font-family:Consolas,monospace}
+.message-actions{display:flex;gap:5px;margin-top:8px;opacity:0;visibility:hidden}
+.message:hover .message-actions,.message:focus-within .message-actions{opacity:1;visibility:visible}
+.message-actions button{border:0;background:transparent;color:#aaa;cursor:pointer;padding:5px 8px;border-radius:7px;font-size:13px}
+.message-actions button:hover{background:#3a3a3a;color:white}
+@media(hover:none){.message-actions{opacity:1;visibility:visible}}
+
+.welcome{position:absolute;top:39%;left:50%;transform:translate(-50%,-50%);text-align:center;width:90%;pointer-events:none}
+.welcome h1{font-size:30px}
+.welcome p{color:#aaa}
+.input-area{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);width:min(750px,90%)}
+.chat-screen.chat-active .input-area{top:auto;bottom:15px;transform:translateX(-50%)}
+.input-box{display:flex;align-items:flex-end;background:#303030;border:1px solid #555;border-radius:22px;padding:12px;gap:10px}
+.input-box textarea{flex:1;resize:none;background:transparent;border:0;outline:none;color:white;min-height:28px;max-height:150px;padding:5px}
+.send-button{border:0;background:white;color:black;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:18px}
+.note{color:#888;text-align:center;font-size:11px;margin-top:10px}
+
+.coding-screen{display:none;flex:1;min-height:0;flex-direction:column;padding:18px;overflow:auto}
+.coding-toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:15px}
+.coding-toolbar button,.coding-toolbar select{background:#333;color:white;border:1px solid #555;border-radius:7px;padding:10px 14px;cursor:pointer}
+.coding-layout{display:grid;grid-template-columns:1fr 1fr;gap:15px;flex:1;min-height:350px}
+.editor-panel,.preview-panel{background:#171717;border:1px solid #444;border-radius:10px;padding:12px;display:flex;flex-direction:column;min-height:350px}
+.editor-panel h3,.preview-panel h3{margin:3px 0 12px;font-size:15px}
+
+.editor-wrap{display:flex;flex:1;min-height:280px;overflow:hidden;background:#101010;border:1px solid #333;border-radius:7px}
+.line-numbers{flex:0 0 42px;padding:13px 9px 13px 4px;color:#777;background:#181818;text-align:right;font:14px/1.55 Consolas,monospace;white-space:pre;user-select:none;overflow:hidden}
+.editor-stack{position:relative;flex:1;min-width:0;overflow:hidden}
+
+/* SIMPLE EDITOR - NO SYNTAX HIGHLIGHTING OVERLAY */
+#codeEditor{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+margin:0;
+padding:13px;
+border:0;
+resize:none;
+outline:none;
+background:#101010;
+color:#eeeeee;
+-webkit-text-fill-color:#eeeeee;
+caret-color:white;
+font:14px/1.55 Consolas,monospace;
+tab-size:4;
+white-space:pre;
+overflow:auto;
+}
+
+#codeEditor::selection{background:#52617a88}
+#preview{flex:1;width:100%;background:white;border:0;border-radius:7px}
+
+@media(max-width:700px){
+.sidebar{width:185px}
+.coding-layout{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+<div class="brand">
+<img src="/logo.png" alt="ALFOX">
+<span>ALFOX AI</span>
+</div>
+
+<button class="side-button" id="newChatButton">+ New Chat</button>
+<button class="side-button" id="codingStudioButton">&lt;/&gt; Coding Studio</button>
+<button class="side-button" id="archivedButton">▣ Archived chats</button>
+
+<div class="history-heading" id="historyHeading">Your chats</div>
+<div class="history-list" id="historyList"></div>
+</aside>
+
+<main class="main">
+
+<div class="topbar" id="topbar">ALFOX AI</div>
+
+<section class="chat-screen" id="chatScreen">
+
+<div class="welcome" id="welcome">
+<h1>What can I help you with?</h1>
+<p>Ask ALFOX anything.</p>
+</div>
+
+<div class="messages" id="messages"></div>
+
+<div class="input-area">
+<div class="input-box">
+<textarea id="userInput" rows="1" placeholder="Ask anything..."></textarea>
+<button class="send-button" id="sendButton">↑</button>
+</div>
+<div class="note">ALFOX AI can make mistakes. Check important information.</div>
+</div>
+
+</section>
+
+<section class="coding-screen" id="codingScreen">
+
+<div class="coding-toolbar">
+<button id="backToChatButton">← Back to Chat</button>
+
+<select id="language">
+<option value="html">HTML</option>
+<option value="css">CSS</option>
+<option value="javascript">JavaScript</option>
+</select>
+
+<button id="runCodeButton">▶ Run Code</button>
+<button id="clearCodeButton">Clear</button>
+</div>
+
+<div class="coding-layout">
+
+<div class="editor-panel">
+<h3>Code Editor</h3>
+
+<div class="editor-wrap">
+<div id="lineNumbers" class="line-numbers">1</div>
+<div class="editor-stack">
+<textarea id="codeEditor"
+spellcheck="false"
+wrap="off"
+placeholder="Write your code here..."
+autocapitalize="off"
+autocomplete="off"
+autocorrect="off"></textarea>
+</div>
+</div>
+</div>
+
+<div class="preview-panel">
+<h3>Live Preview</h3>
+<iframe id="preview" title="Code preview"></iframe>
+</div>
+
+</div>
+</section>
+
+</main>
+</div>
+
+<script>
+let chats=[];
+
+try{
+chats=JSON.parse(localStorage.getItem("alfox_chats")||"[]");
+if(!Array.isArray(chats))chats=[];
+}catch{
+chats=[];
+}
+
+let currentChatId=null;
+let showingArchived=false;
+let openMenuId=null;
+let busy=false;
+
+function saveChats(){
+localStorage.setItem("alfox_chats",JSON.stringify(chats));
+}
+
+function getCurrentChat(){
+return chats.find(c=>c.id===currentChatId);
+}
+
+function getChatTitle(text){
+for(const name of ["Python","HTML","JavaScript","Java"]){
+const re=new RegExp("\\b(teach|learn|learning|study)\\b.*\\b"+name+"\\b|\\b"+name+"\\b.*\\b(teach|learn|learning|study)\\b","i");
+if(re.test(text))return "📘 Learning "+name;
+}
+return text.length>35?text.slice(0,35)+"...":text;
+}
+
+function renderHistory(){
+const list=document.getElementById("historyList");
+list.innerHTML="";
+
+document.getElementById("historyHeading").textContent=
+showingArchived?"Archived chats":"Your chats";
+
+const visible=chats
+.filter(c=>!!c.archived===showingArchived)
+.sort((a,b)=>
+a.pinned!==b.pinned?(a.pinned?-1:1):
+(b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0)
+);
+
+visible.forEach(chat=>{
+const row=document.createElement("div");
+row.className="history-row"+(chat.id===currentChatId?" active":"");
+
+const title=document.createElement("div");
+title.className="history-title";
+title.textContent=(chat.pinned?"📌 ":"")+chat.title;
+title.onclick=()=>openChat(chat.id);
+
+const more=document.createElement("button");
+more.className="more-button";
+more.textContent="⋯";
+more.onclick=e=>{
+e.stopPropagation();
+openMenuId=openMenuId===chat.id?null:chat.id;
+renderHistory();
+};
+
+row.append(title,more);
+
+if(openMenuId===chat.id){
+const menu=document.createElement("div");
+menu.className="chat-menu";
+
+const actions=[
+[chat.pinned?"Unpin":"Pin",()=>chat.pinned=!chat.pinned],
+["Rename",()=>{
+const n=prompt("Enter a new chat name:",chat.title);
+if(n&&n.trim())chat.title=n.trim();
+}],
+["Share",async()=>{
+const t=chat.title+"\n\n"+
+chat.messages.map(m=>
+(m.role==="user"?"You: ":"ALFOX: ")+m.text
+).join("\n\n");
+
+try{
+if(navigator.share){
+await navigator.share({title:chat.title,text:t});
+}else{
+await navigator.clipboard.writeText(t);
+alert("Conversation copied!");
+}
+}catch(e){
+if(e.name!=="AbortError")alert("Sharing failed.");
+}
+}],
+[chat.archived?"Unarchive":"Archive",()=>{
+chat.archived=!chat.archived;
+if(chat.archived&&currentChatId===chat.id)newChat();
+}],
+["Delete",()=>{
+if(confirm("Delete this conversation?")){
+chats=chats.filter(c=>c.id!==chat.id);
+if(currentChatId===chat.id)newChat();
+}
+}]
+];
+
+actions.forEach(([label,fn])=>{
+const b=document.createElement("button");
+b.textContent=label;
+if(label==="Delete")b.className="delete-option";
+
+b.onclick=async e=>{
+e.stopPropagation();
+await fn();
+openMenuId=null;
+saveChats();
+renderHistory();
+};
+
+menu.appendChild(b);
+});
+
+row.appendChild(menu);
+}
+
+list.appendChild(row);
+});
+}
+
+function createChat(text){
+const c={
+id:Date.now().toString()+Math.random().toString(16).slice(2),
+title:getChatTitle(text),
+messages:[],
+createdAt:Date.now(),
+updatedAt:Date.now(),
+pinned:false,
+archived:false
+};
+
+chats.push(c);
+currentChatId=c.id;
+saveChats();
+renderHistory();
+return c;
+}
+
+function showChatScreen(){
+document.getElementById("codingScreen").style.display="none";
+document.getElementById("chatScreen").style.display="flex";
+document.getElementById("topbar").textContent="ALFOX AI";
+}
+
+function showCodingScreen(){
+document.getElementById("chatScreen").style.display="none";
+document.getElementById("codingScreen").style.display="flex";
+document.getElementById("topbar").textContent="Coding Studio";
+updateLineNumbers();
+}
+
+function newChat(){
+currentChatId=null;
+showingArchived=false;
+openMenuId=null;
+
+document.getElementById("messages").innerHTML="";
+document.getElementById("welcome").style.display="block";
+document.getElementById("chatScreen").classList.remove("chat-active");
+
+showChatScreen();
+renderHistory();
+document.getElementById("userInput").focus();
+}
+
+function openChat(id){
+const c=chats.find(x=>x.id===id);
+if(!c||c.archived)return;
+
+currentChatId=id;
+showingArchived=false;
+openMenuId=null;
+
+const area=document.getElementById("messages");
+area.innerHTML="";
+
+c.messages.forEach(m=>addMessage(m.role,m.text));
+
+document.getElementById("welcome").style.display=
+c.messages.length?"none":"block";
+
+document.getElementById("chatScreen").classList.toggle(
+"chat-active",c.messages.length>0
+);
+
+showChatScreen();
+renderHistory();
+}
+
+function showArchived(){
+currentChatId=null;
+showingArchived=true;
+openMenuId=null;
+
+document.getElementById("messages").innerHTML="";
+document.getElementById("welcome").style.display="block";
+document.getElementById("chatScreen").classList.remove("chat-active");
+
+showChatScreen();
+renderHistory();
+}
+
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+}[c]));
+}
+
+function formatMessage(text){
+return escapeHTML(text)
+.replace(/```([\s\S]*?)```/g,"<pre><code>$1</code></pre>")
+.replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>")
+.replace(/\n/g,"<br>");
+}
+
+function addMessage(role,text){
+const area=document.getElementById("messages");
+const bubble=document.createElement("div");
+
+bubble.className="message "+role;
+
+if(role==="user"){
+bubble.textContent=text;
+}else{
+bubble.innerHTML=formatMessage(text);
+}
+
+const actions=document.createElement("div");
+actions.className="message-actions";
+
+if(role==="user"){
+const edit=document.createElement("button");
+edit.textContent="✎ Edit";
+edit.onclick=()=>{
+const input=document.getElementById("userInput");
+input.value=text;
+input.focus();
+};
+actions.appendChild(edit);
+}
+
+const copy=document.createElement("button");
+copy.textContent="▢ Copy";
+
+copy.onclick=async()=>{
+try{
+await navigator.clipboard.writeText(text);
+copy.textContent="✓ Copied";
+}catch{
+alert("Copy is not available.");
+}
+};
+
+const download=document.createElement("button");
+download.textContent="↓ Download";
+
+download.onclick=()=>{
+const url=URL.createObjectURL(
+new Blob([text],{type:"text/plain"})
+);
+
+const a=document.createElement("a");
+a.href=url;
+a.download="alfox-message.txt";
+a.click();
+URL.revokeObjectURL(url);
+};
+
+actions.append(copy,download);
+bubble.appendChild(actions);
+area.appendChild(bubble);
+area.scrollTop=area.scrollHeight;
+}
+
+async function sendMessage(){
+if(busy)return;
+
+const input=document.getElementById("userInput");
+const text=input.value.trim();
+
+if(!text)return;
+
+showingArchived=false;
+
+let chat=getCurrentChat();
+if(!chat)chat=createChat(text);
+
+chat.messages.push({role:"user",text});
+chat.updatedAt=Date.now();
+
+input.value="";
+input.style.height="auto";
+
+document.getElementById("welcome").style.display="none";
+document.getElementById("chatScreen").classList.add("chat-active");
+
+document.getElementById("messages").innerHTML="";
+chat.messages.forEach(m=>addMessage(m.role,m.text));
+
+saveChats();
+renderHistory();
+
+busy=true;
+document.getElementById("sendButton").disabled=true;
+
+const loading=document.createElement("div");
+loading.className="message assistant";
+loading.textContent="ALFOX is thinking...";
+
+document.getElementById("messages").appendChild(loading);
+
+try{
+const response=await fetch("/api/chat",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+messages:chat.messages.map(m=>({
+role:m.role==="assistant"?"model":"user",
+text:m.text
+}))
+})
+});
+
+const data=await response.json();
+
+if(!response.ok)throw new Error(data.error||"Request failed.");
+
+chat.messages.push({
+role:"assistant",
+text:data.reply||"I couldn't generate an answer."
+});
+
+}catch(error){
+chat.messages.push({
+role:"assistant",
+text:error.message||"Could not connect to ALFOX."
+});
+
+}finally{
+busy=false;
+document.getElementById("sendButton").disabled=false;
+chat.updatedAt=Date.now();
+
+saveChats();
+
+if(currentChatId===chat.id){
+document.getElementById("messages").innerHTML="";
+chat.messages.forEach(m=>addMessage(m.role,m.text));
+}
+
+renderHistory();
+}
+}
+
+document.getElementById("sendButton").addEventListener("click",sendMessage);
+
+document.getElementById("userInput").addEventListener("keydown",e=>{
+if(e.key==="Enter"&&!e.shiftKey){
+e.preventDefault();
+sendMessage();
+}
+});
+
+document.getElementById("userInput").addEventListener("input",function(){
+this.style.height="auto";
+this.style.height=Math.min(this.scrollHeight,150)+"px";
+});
+
+/* SIMPLE LINE NUMBERS */
+
+function updateLineNumbers(){
+const editor=document.getElementById("codeEditor");
+const gutter=document.getElementById("lineNumbers");
+
+if(!editor||!gutter)return;
+
+const lineCount=Math.max(1,editor.value.split("\n").length);
+
+gutter.textContent=Array.from(
+{length:lineCount},
+(_,i)=>i+1
+).join("\n");
+
+gutter.scrollTop=editor.scrollTop;
+}
+
+function changeLanguage(){
+const language=document.getElementById("language").value;
+const editor=document.getElementById("codeEditor");
+
+if(language==="html"){
+editor.value=`<!DOCTYPE html>
+<html>
+<body>
+<h1>Hello ALFOX!</h1>
+<p>Coding Studio is working!</p>
+</body>
+</html>`;
+}
+else if(language==="css"){
+editor.value=`body {
+    background: lightblue;
+    font-family: Arial;
+}
+h1 {
+    color: blue;
+}`;
+}
+else{
+editor.value=`document.body.innerHTML = "<h1>Hello ALFOX!</h1>";`;
+}
+
+updateLineNumbers();
+}
+
+function runCode(){
+const language=document.getElementById("language").value;
+const code=document.getElementById("codeEditor").value;
+const preview=document.getElementById("preview");
+
+if(language==="html"){
+preview.srcdoc=code;
+}
+else if(language==="css"){
+preview.srcdoc=
+"<html><head><style>"+code+
+"</style></head><body><h1>CSS Preview</h1></body></html>";
+}
+else{
+preview.srcdoc=
+"<html><body><h2>JavaScript Preview</h2><script>"+
+code+"<\/script></body></html>";
+}
+}
+
+function clearCode(){
+document.getElementById("codeEditor").value="";
+document.getElementById("preview").srcdoc="";
+updateLineNumbers();
+}
+
+/* BUTTONS */
+
+document.getElementById("codingStudioButton")
+.addEventListener("click",showCodingScreen);
+
+document.getElementById("backToChatButton")
+.addEventListener("click",showChatScreen);
+
+document.getElementById("newChatButton")
+.addEventListener("click",newChat);
+
+document.getElementById("archivedButton")
+.addEventListener("click",showArchived);
+
+document.getElementById("language")
+.addEventListener("change",changeLanguage);
+
+document.getElementById("runCodeButton")
+.addEventListener("click",runCode);
+
+document.getElementById("clearCodeButton")
+.addEventListener("click",clearCode);
+
+document.getElementById("codeEditor")
+.addEventListener("input",updateLineNumbers);
+
+document.getElementById("codeEditor")
+.addEventListener("scroll",updateLineNumbers);
+
+renderHistory();
+changeLanguage();
+</script>
+
+</body>
+</html>
