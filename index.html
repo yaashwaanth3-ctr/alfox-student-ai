@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ALFOX STUDENT AI</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#212121;color:#eee;font-family:Arial,sans-serif}
@@ -96,6 +98,7 @@ button{cursor:pointer}
 @media(max-width:450px){.sidebar{width:145px}.brand img{width:27px;height:27px}.brand{font-size:14px;gap:5px}.side-button{font-size:12px;padding:9px 6px}.stats-grid{gap:8px}.stat-card{padding:12px}.stat-card strong{font-size:22px}}
 </style>
 </head>
+
 <body>
 <div class="app">
 <aside class="sidebar">
@@ -108,57 +111,158 @@ button{cursor:pointer}
   <div class="history-heading" id="historyHeading">Your chats</div>
   <div class="history-list" id="historyList"></div>
 </aside>
+
 <main class="main">
   <div class="topbar" id="topbar">ALFOX STUDENT AI</div>
+
   <section class="chat-screen" id="chatScreen">
     <div class="welcome" id="welcome"><h1>What can I help you with?</h1><p>Ask ALFOX anything.</p></div>
     <div class="messages" id="messages"></div>
-    <div class="input-area"><div class="input-box"><textarea id="userInput" rows="1" placeholder="Ask anything..."></textarea><button class="send-button" id="sendButton">↑</button></div><div class="note">ALFOX AI can make mistakes. Check important information.</div></div>
+    <div class="input-area">
+      <div class="input-box">
+        <textarea id="userInput" rows="1" placeholder="Ask anything..."></textarea>
+        <button class="send-button" id="sendButton">↑</button>
+      </div>
+      <div class="note">ALFOX AI can make mistakes. Check important information.</div>
+    </div>
   </section>
+
   <section class="coding-screen" id="codingScreen">
-    <div class="coding-toolbar"><button id="backToChatButton">← Back to Chat</button><select id="language"><option value="html">HTML</option><option value="css">CSS</option><option value="javascript">JavaScript</option></select><button id="runCodeButton">▶ Run Code</button><button id="clearCodeButton">Clear</button></div>
-    <div class="coding-layout"><div class="editor-panel"><h3>Code Editor</h3><textarea id="codeEditor" spellcheck="false" placeholder="Write your code here..."></textarea></div><div class="preview-panel"><h3>Live Preview</h3><iframe id="preview" title="Code preview" sandbox="allow-scripts"></iframe></div></div>
+    <div class="coding-toolbar">
+      <button id="backToChatButton">← Back to Chat</button>
+      <select id="language"><option value="html">HTML</option><option value="css">CSS</option><option value="javascript">JavaScript</option></select>
+      <button id="runCodeButton">▶ Run Code</button>
+      <button id="clearCodeButton">Clear</button>
+    </div>
+    <div class="coding-layout">
+      <div class="editor-panel"><h3>Code Editor</h3><textarea id="codeEditor" spellcheck="false" placeholder="Write your code here..."></textarea></div>
+      <div class="preview-panel"><h3>Live Preview</h3><iframe id="preview" title="Code preview" sandbox="allow-scripts"></iframe></div>
+    </div>
   </section>
+
   <section class="study-screen" id="studyScreen">
     <div class="study-wrap">
-      <div class="study-header"><div><h1>Study Goals</h1><div class="muted">Plan your syllabus. Track your progress. Reach your goals.</div></div><button class="study-btn primary" id="addSubjectButton">＋ Add Subject</button></div>
-      <div id="revisionBanner" class="revision-banner" hidden><h2>◈ Sunday Revision Mode</h2><p>It's revision day. Review completed chapters and test what you remember.</p><button class="study-btn primary" id="startRevisionButton">Start Revision Quiz</button></div>
+      <div class="study-header">
+        <div><h1>Study Goals</h1><div class="muted">Plan your syllabus. Track your progress. Reach your goals.</div></div>
+        <button class="study-btn primary" id="addSubjectButton">＋ Add Subject</button>
+      </div>
+      <div id="revisionBanner" class="revision-banner" hidden>
+        <h2>◈ Sunday Revision Mode</h2>
+        <p>It's revision day. Review completed chapters and test what you remember.</p>
+        <button class="study-btn primary" id="startRevisionButton">Start Revision Quiz</button>
+      </div>
       <div class="stats-grid">
-        <div class="stat-card"><small>📚 Subjects</small><strong id="statSubjects">0</strong></div><div class="stat-card"><small>📖 Total Chapters</small><strong id="statChapters">0</strong></div><div class="stat-card"><small>✓ Completed</small><strong id="statCompleted">0</strong></div><div class="stat-card"><small>⌛ Pending</small><strong id="statPending">0</strong></div>
-        <div class="stat-card"><small>Overall Progress</small><strong id="statProgress">0%</strong><div class="progress-track"><div class="progress-fill" id="overallBar"></div></div></div><div class="stat-card"><small>⭐ Total Points</small><strong id="statPoints">0</strong></div><div class="stat-card"><small>🔥 Study Streak</small><strong id="statStreak">0 days</strong></div><div class="stat-card"><small>🏆 Best Quiz Score</small><strong id="statBest">0%</strong></div>
+        <div class="stat-card"><small>📚 Subjects</small><strong id="statSubjects">0</strong></div>
+        <div class="stat-card"><small>📖 Total Chapters</small><strong id="statChapters">0</strong></div>
+        <div class="stat-card"><small>✓ Completed</small><strong id="statCompleted">0</strong></div>
+        <div class="stat-card"><small>⌛ Pending</small><strong id="statPending">0</strong></div>
+        <div class="stat-card"><small>Overall Progress</small><strong id="statProgress">0%</strong><div class="progress-track"><div class="progress-fill" id="overallBar"></div></div></div>
+        <div class="stat-card"><small>⭐ Total Points</small><strong id="statPoints">0</strong></div>
+        <div class="stat-card"><small>🔥 Study Streak</small><strong id="statStreak">0 days</strong></div>
+        <div class="stat-card"><small>🏆 Best Quiz Score</small><strong id="statBest">0%</strong></div>
       </div>
       <div class="study-grid">
-        <div class="study-card"><h2>📚 Your Subjects</h2><div class="muted">Add your school subjects and chapters.</div><div class="add-row"><input class="study-input" id="subjectInput" placeholder="Enter subject name"><button class="study-btn primary" id="quickAddSubject">Add</button></div><div class="subject-list" id="subjectList"></div></div>
-        <div class="study-card"><h2>🏅 Achievements</h2><div class="badge-list" id="achievementList"></div><h2 style="margin-top:22px">Subject-wise Progress</h2><div id="subjectProgressList"></div></div>
+        <div class="study-card">
+          <h2>📚 Your Subjects</h2>
+          <div class="muted">Add your school subjects and chapters.</div>
+          <div class="add-row"><input class="study-input" id="subjectInput" placeholder="Enter subject name"><button class="study-btn primary" id="quickAddSubject">Add</button></div>
+          <div class="subject-list" id="subjectList"></div>
+        </div>
+        <div class="study-card">
+          <h2>🏅 Achievements</h2>
+          <div class="badge-list" id="achievementList"></div>
+          <h2 style="margin-top:22px">Subject-wise Progress</h2>
+          <div id="subjectProgressList"></div>
+        </div>
       </div>
-      <div class="study-card"><h2>Chapter Goals</h2><p class="muted">Tick a chapter when you finish studying it. Its quiz will unlock.</p><div id="chapterArea"><div class="empty-state">Add a subject and chapters to get started.</div></div></div>
-      <div class="study-card" style="margin-top:15px"><h2>📝 Chapter Quiz</h2><p class="muted">Create your own questions and answers. Quizzes unlock after chapter completion.</p><div class="add-row"><select class="study-input" id="quizChapterSelect"><option value="">Select a completed chapter</option></select><button class="study-btn" id="manageQuestionsButton">Manage Questions</button></div><div id="quizArea"><div class="empty-state">Complete a chapter to unlock its quiz.</div></div></div>
+      <div class="study-card">
+        <h2>Chapter Goals</h2>
+        <p class="muted">Tick a chapter when you finish studying it. Its quiz will unlock.</p>
+        <div id="chapterArea"><div class="empty-state">Add a subject and chapters to get started.</div></div>
+      </div>
+      <div class="study-card" style="margin-top:15px">
+        <h2>📝 Chapter Quiz</h2>
+        <p class="muted">Create your own questions and answers. Quizzes unlock after chapter completion.</p>
+        <div class="add-row"><select class="study-input" id="quizChapterSelect"><option value="">Select a completed chapter</option></select><button class="study-btn" id="manageQuestionsButton">Manage Questions</button></div>
+        <div id="quizArea"><div class="empty-state">Complete a chapter to unlock its quiz.</div></div>
+      </div>
       <div class="study-card" style="margin-top:15px"><h2>📅 Revision History</h2><div id="revisionHistory"></div></div>
     </div>
   </section>
+
   <section class="education-screen" id="educationScreen">
     <div class="edu-wrap">
       <h1>🎓 Education Hub</h1><p class="muted">School and college learning centre.</p>
-      <div class="edu-card"><h2>Choose your education</h2><div class="edu-grid">
-        <div class="edu-field"><label>Education level</label><select id="eduLevel"><option value="">Select level</option><option value="school">School (Classes 1–12)</option><option value="college">College</option></select></div>
-        <div class="edu-field"><label>Class / Degree</label><select id="eduCourse"><option value="">Select first</option></select></div>
-        <div class="edu-field"><label>Board / University</label><select id="eduBoard"><option value="">Select first</option></select></div>
-        <div class="edu-field"><label>Medium</label><select id="eduMedium"><option>English</option><option>Tamil</option><option>Hindi</option><option>Other</option></select></div>
-        <div class="edu-field"><label>Subject</label><select id="eduSubject"><option value="">Select first</option></select></div>
-        <div class="edu-field"><label>Chapter / Topic</label><select id="eduChapter"><option value="">Select subject first</option></select></div>
-      </div></div>
-      <div class="edu-card"><h2>📖 Chapter Materials</h2><p class="muted">Paste a trusted textbook PDF link.</p><div class="edu-field"><label>PDF link</label><input id="eduPdf" type="url" placeholder="Paste a PDF link"></div><button class="edu-btn" id="eduOpenPdf">Open PDF</button></div>
-      <div class="edu-card"><h2>📝 Question Practice</h2><p id="eduSelected" class="muted">Choose a chapter first.</p><div class="edu-grid"><button class="edu-btn" onclick="eduQuestion(2)">2-mark Practice</button><button class="edu-btn" onclick="eduQuestion(3)">3-mark Practice</button><button class="edu-btn" onclick="eduQuestion(4)">4-mark Practice</button><button class="edu-btn" onclick="eduQuestion(5)">5-mark Practice</button><button class="edu-btn" onclick="eduQuestion(10)">10-mark Practice</button></div><div id="eduQuestionOutput" class="edu-output">Select a chapter and question type.</div></div>
-      <div class="edu-card"><h2>📋 Exam Builder</h2><div class="edu-field"><label>Total exam marks</label><input id="eduTotalMarks" type="number" min="1" max="500" value="80"></div><button class="edu-btn" id="eduBuildExam">Create Exam Plan</button><div id="eduExamOutput" class="edu-output"></div></div>
-      <div class="edu-card"><h2>📚 Previous Question Papers</h2><p class="muted">Use genuine papers from your board or university.</p><div class="edu-field"><label>Previous paper link</label><input id="eduPaperLink" type="url" placeholder="Paste official paper link"></div><button class="edu-btn" id="eduOpenPaper">Open Question Paper</button></div>
+      <div class="edu-card">
+        <h2>Choose your education</h2>
+        <div class="edu-grid">
+          <div class="edu-field"><label>Education level</label><select id="eduLevel"><option value="">Select level</option><option value="school">School (Classes 1–12)</option><option value="college">College</option></select></div>
+          <div class="edu-field"><label>Class / Degree</label><select id="eduCourse"><option value="">Select first</option></select></div>
+          <div class="edu-field"><label>Board / University</label><select id="eduBoard"><option value="">Select first</option></select></div>
+          <div class="edu-field"><label>Medium</label><select id="eduMedium"><option>English</option><option>Tamil</option><option>Hindi</option><option>Other</option></select></div>
+          <div class="edu-field"><label>Subject</label><select id="eduSubject"><option value="">Select first</option></select></div>
+          <div class="edu-field"><label>Chapter / Topic</label><select id="eduChapter"><option value="">Select subject first</option></select></div>
+        </div>
+      </div>
+      <div class="edu-card">
+        <h2>📖 Chapter Materials</h2><p class="muted">Paste a trusted textbook PDF link.</p>
+        <div class="edu-field"><label>PDF link</label><input id="eduPdf" type="url" placeholder="Paste a PDF link"></div>
+        <button class="edu-btn" id="eduOpenPdf">Open PDF</button>
+      </div>
+      <div class="edu-card">
+        <h2>📝 Question Practice</h2><p id="eduSelected" class="muted">Choose a chapter first.</p>
+        <div class="edu-grid">
+          <button class="edu-btn" onclick="eduQuestion(2)">2-mark Practice</button>
+          <button class="edu-btn" onclick="eduQuestion(3)">3-mark Practice</button>
+          <button class="edu-btn" onclick="eduQuestion(4)">4-mark Practice</button>
+          <button class="edu-btn" onclick="eduQuestion(5)">5-mark Practice</button>
+          <button class="edu-btn" onclick="eduQuestion(10)">10-mark Practice</button>
+        </div>
+        <div id="eduQuestionOutput" class="edu-output">Select a chapter and question type.</div>
+      </div>
+      <div class="edu-card">
+        <h2>📋 Exam Builder</h2>
+        <div class="edu-field"><label>Total exam marks</label><input id="eduTotalMarks" type="number" min="1" max="500" value="80"></div>
+        <button class="edu-btn" id="eduBuildExam">Create Exam Plan</button>
+        <div id="eduExamOutput" class="edu-output"></div>
+      </div>
+      <div class="edu-card">
+        <h2>📚 Previous Question Papers</h2><p class="muted">Use genuine papers from your board or university.</p>
+        <div class="edu-field"><label>Previous paper link</label><input id="eduPaperLink" type="url" placeholder="Paste official paper link"></div>
+        <button class="edu-btn" id="eduOpenPaper">Open Question Paper</button>
+      </div>
     </div>
   </section>
 </main>
 </div>
 
-<div class="modal-backdrop" id="subjectModal"><div class="modal"><h2 id="subjectModalTitle">Add Subject</h2><label class="form-label">Subject name</label><input class="study-input" id="subjectModalInput" placeholder="e.g. Mathematics"><div class="modal-actions"><button class="study-btn" data-close="subjectModal">Cancel</button><button class="study-btn primary" id="saveSubjectButton">Save</button></div></div></div>
-<div class="modal-backdrop" id="chapterModal"><div class="modal"><h2 id="chapterModalTitle">Add Chapter</h2><label class="form-label">Chapter name</label><input class="study-input" id="chapterModalInput" placeholder="Enter chapter name"><div class="modal-actions"><button class="study-btn" data-close="chapterModal">Cancel</button><button class="study-btn primary" id="saveChapterButton">Save</button></div></div></div>
-<div class="modal-backdrop" id="questionModal"><div class="modal"><h2>Manage Chapter Questions</h2><div class="muted" id="questionChapterName"></div><label class="form-label">Question</label><input class="study-input" id="questionText" placeholder="Enter your question"><label class="form-label">Option A</label><input class="study-input" id="option0"><label class="form-label">Option B</label><input class="study-input" id="option1"><label class="form-label">Option C</label><input class="study-input" id="option2"><label class="form-label">Option D</label><input class="study-input" id="option3"><label class="form-label">Correct answer</label><select class="study-input" id="correctOption"><option value="0">Option A</option><option value="1">Option B</option><option value="2">Option C</option><option value="3">Option D</option></select><div class="modal-actions"><button class="study-btn" data-close="questionModal">Close</button><button class="study-btn primary" id="addQuestionButton">Add Question</button></div><div id="savedQuestions"></div></div></div>
+<div class="modal-backdrop" id="subjectModal"><div class="modal">
+<h2 id="subjectModalTitle">Add Subject</h2>
+<label class="form-label">Subject name</label>
+<input class="study-input" id="subjectModalInput" placeholder="e.g. Mathematics">
+<div class="modal-actions"><button class="study-btn" data-close="subjectModal">Cancel</button><button class="study-btn primary" id="saveSubjectButton">Save</button></div>
+</div></div>
+
+<div class="modal-backdrop" id="chapterModal"><div class="modal">
+<h2 id="chapterModalTitle">Add Chapter</h2>
+<label class="form-label">Chapter name</label>
+<input class="study-input" id="chapterModalInput" placeholder="Enter chapter name">
+<div class="modal-actions"><button class="study-btn" data-close="chapterModal">Cancel</button><button class="study-btn primary" id="saveChapterButton">Save</button></div>
+</div></div>
+
+<div class="modal-backdrop" id="questionModal"><div class="modal">
+<h2>Manage Chapter Questions</h2>
+<div class="muted" id="questionChapterName"></div>
+<label class="form-label">Question</label><input class="study-input" id="questionText" placeholder="Enter your question">
+<label class="form-label">Option A</label><input class="study-input" id="option0">
+<label class="form-label">Option B</label><input class="study-input" id="option1">
+<label class="form-label">Option C</label><input class="study-input" id="option2">
+<label class="form-label">Option D</label><input class="study-input" id="option3">
+<label class="form-label">Correct answer</label>
+<select class="study-input" id="correctOption"><option value="0">Option A</option><option value="1">Option B</option><option value="2">Option C</option><option value="3">Option D</option></select>
+<div class="modal-actions"><button class="study-btn" data-close="questionModal">Close</button><button class="study-btn primary" id="addQuestionButton">Add Question</button></div>
+<div id="savedQuestions"></div>
+</div></div>
 
 <script>
 /* CHAT */
@@ -184,7 +288,7 @@ function createChat(text){const c={id:Date.now().toString()+Math.random(),title:
 function setActiveNav(id){document.querySelectorAll(".side-button").forEach(b=>b.classList.remove("active"));$(id)?.classList.add("active")}
 function showScreen(name){
  ["chatScreen","codingScreen","studyScreen","educationScreen"].forEach(id=>$(id).style.display="none");
- $(name).style.display=name==="chatScreen"?"flex":(name==="codingScreen"?"flex":"block");
+ $(name).style.display=name==="chatScreen"||name==="codingScreen"?"flex":"block";
  const titles={chatScreen:"ALFOX STUDENT AI",codingScreen:"Coding Studio",studyScreen:"ALFOX STUDY GOALS",educationScreen:"Education Hub"};
  $("topbar").textContent=titles[name];
  const navs={chatScreen:"newChatButton",codingScreen:"codingStudioButton",studyScreen:"studyGoalsButton",educationScreen:"educationButton"};
@@ -204,20 +308,104 @@ function addMessage(role,text){
  const download=document.createElement("button");download.textContent="↓ Download";download.onclick=()=>{const url=URL.createObjectURL(new Blob([text],{type:"text/plain"}));const a=document.createElement("a");a.href=url;a.download="alfox-message.txt";a.click();URL.revokeObjectURL(url)};
  actions.append(copy,download);bubble.appendChild(actions);area.appendChild(bubble);area.scrollTop=area.scrollHeight;
 }
+
+/* FIXED CHAT REQUEST */
 async function sendMessage(){
- if(busy)return;const input=$("userInput"),text=input.value.trim();if(!text)return;
- showingArchived=false;let chat=getCurrentChat();if(!chat)chat=createChat(text);
- chat.messages.push({role:"user",text});chat.updatedAt=Date.now();input.value="";input.style.height="auto";$("welcome").style.display="none";$("chatScreen").classList.add("chat-active");
- $("messages").innerHTML="";chat.messages.forEach(m=>addMessage(m.role,m.text));saveChats();renderHistory();busy=true;$("sendButton").disabled=true;
- const loading=document.createElement("div");loading.className="message assistant";loading.textContent="ALFOX is thinking...";$("messages").appendChild(loading);
- try{const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:chat.messages.map(m=>({role:m.role==="assistant"?"model":"user",text:m.text}))})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Request failed.");chat.messages.push({role:"assistant",text:data.reply||"I couldn't generate an answer."})}
- catch(error){chat.messages.push({role:"assistant",text:error.message||"Could not connect to ALFOX. The GitHub Pages version needs a connected backend for AI chat."})}
- finally{busy=false;$("sendButton").disabled=false;chat.updatedAt=Date.now();saveChats();if(currentChatId===chat.id){$("messages").innerHTML="";chat.messages.forEach(m=>addMessage(m.role,m.text))}renderHistory()}
+ if(busy)return;
+ const input=$("userInput"),text=input.value.trim();
+ if(!text)return;
+
+ showingArchived=false;
+ let chat=getCurrentChat();
+ if(!chat)chat=createChat(text);
+
+ chat.messages.push({role:"user",text});
+ chat.updatedAt=Date.now();
+ input.value="";
+ input.style.height="auto";
+ $("welcome").style.display="none";
+ $("chatScreen").classList.add("chat-active");
+
+ $("messages").innerHTML="";
+ chat.messages.forEach(m=>addMessage(m.role,m.text));
+ saveChats();
+ renderHistory();
+
+ busy=true;
+ $("sendButton").disabled=true;
+
+ const loading=document.createElement("div");
+ loading.className="message assistant";
+ loading.textContent="ALFOX is thinking...";
+ $("messages").appendChild(loading);
+
+ try{
+  const response=await fetch("/api/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    message:text,
+    messages:chat.messages.map(m=>({
+     role:m.role==="assistant"?"assistant":"user",
+     content:m.text,
+     text:m.text
+    }))
+   })
+  });
+
+  const responseText=await response.text();
+  let data;
+
+  try{
+   data=JSON.parse(responseText);
+  }catch(error){
+   throw new Error("Server returned HTML instead of JSON. Check Flask server.py and the API address.");
+  }
+
+  if(!response.ok){
+   throw new Error(data.error||data.message||"Server error "+response.status);
+  }
+
+  const reply=data.reply||data.response||data.message||data.content;
+  if(typeof reply!=="string"||!reply.trim()){
+   throw new Error("The server did not send an AI reply. Check server.py response format.");
+  }
+
+  chat.messages.push({role:"assistant",text:reply});
+
+ }catch(error){
+  chat.messages.push({role:"assistant",text:"ALFOX Error: "+error.message});
+  console.error("ALFOX chat error:",error);
+ }finally{
+  busy=false;
+  $("sendButton").disabled=false;
+  chat.updatedAt=Date.now();
+  saveChats();
+
+  if(currentChatId===chat.id){
+   $("messages").innerHTML="";
+   chat.messages.forEach(m=>addMessage(m.role,m.text));
+  }
+  renderHistory();
+ }
 }
 
 /* CODING STUDIO */
-function changeLanguage(){const lang=$("language").value;const samples={html:'<!DOCTYPE html>\n<html>\n<body>\n<h1>Hello ALFOX!</h1>\n<p>Coding Studio is working!</p>\n</body>\n</html>',css:'body {\n  background: lightblue;\n  font-family: Arial;\n}\nh1 { color: blue; }',javascript:'document.body.innerHTML = "<h1>Hello ALFOX!</h1>";'};$("codeEditor").value=samples[lang]}
-function runCode(){const lang=$("language").value,code=$("codeEditor").value;if(lang==="html")$("preview").srcdoc=code;else if(lang==="css")$("preview").srcdoc="<html><head><style>"+code+"</style></head><body><h1>CSS Preview</h1></body></html>";else $("preview").srcdoc="<html><body><h2>JavaScript Preview</h2><script>"+code+"<\/script></body></html>"}
+function changeLanguage(){
+ const lang=$("language").value;
+ const samples={
+ html:'<!DOCTYPE html>\n<html>\n<body>\n<h1>Hello ALFOX!</h1>\n<p>Coding Studio is working!</p>\n</body>\n</html>',
+ css:'body {\n  background: lightblue;\n  font-family: Arial;\n}\nh1 { color: blue; }',
+ javascript:'document.body.innerHTML = "<h1>Hello ALFOX!</h1>";'
+ };
+ $("codeEditor").value=samples[lang];
+}
+function runCode(){
+ const lang=$("language").value,code=$("codeEditor").value;
+ if(lang==="html")$("preview").srcdoc=code;
+ else if(lang==="css")$("preview").srcdoc="<html><head><style>"+code+"</style></head><body><h1>CSS Preview</h1></body></html>";
+ else $("preview").srcdoc="<html><body><h2>JavaScript Preview</h2><script>"+code+"<\/script></body></html>";
+}
 function clearCode(){$("codeEditor").value="";$("preview").srcdoc=""}
 
 /* STUDY GOALS */
@@ -239,77 +427,243 @@ function progress(){return totalChapters()?Math.round(completedChapters()/totalC
 function award(points){study.points+=points;recordStudyDay();saveStudy()}
 function renderStudy(){
  const chapters=allChapters(),done=completedChapters();
- $("statSubjects").textContent=study.subjects.length;$("statChapters").textContent=chapters.length;$("statCompleted").textContent=done;$("statPending").textContent=chapters.length-done;$("statProgress").textContent=progress()+"%";$("overallBar").style.width=progress()+"%";$("statPoints").textContent=study.points;$("statStreak").textContent=getStreak()+" days";$("statBest").textContent=study.bestScore+"%";
- $("revisionBanner").hidden=new Date().getDay()!==0;renderSubjects();renderChapters();renderSubjectProgress();renderAchievements();renderQuizSelector();renderRevisionHistory();
+ $("statSubjects").textContent=study.subjects.length;
+ $("statChapters").textContent=chapters.length;
+ $("statCompleted").textContent=done;
+ $("statPending").textContent=chapters.length-done;
+ $("statProgress").textContent=progress()+"%";
+ $("overallBar").style.width=progress()+"%";
+ $("statPoints").textContent=study.points;
+ $("statStreak").textContent=getStreak()+" days";
+ $("statBest").textContent=study.bestScore+"%";
+ $("revisionBanner").hidden=new Date().getDay()!==0;
+ renderSubjects();renderChapters();renderSubjectProgress();renderAchievements();renderQuizSelector();renderRevisionHistory();
 }
 function renderSubjects(){
- const list=$("subjectList");list.innerHTML="";if(!study.subjects.length){list.innerHTML='<div class="empty-state">No subjects yet. Add your first subject.</div>';return}
- study.subjects.forEach(s=>{const done=s.chapters.filter(c=>c.completed).length,row=document.createElement("div");row.className="subject-row";const info=document.createElement("div");info.className="subject-info";const name=document.createElement("strong");name.textContent=s.name;const small=document.createElement("small");small.textContent=done+" / "+s.chapters.length+" chapters completed";info.append(name,small);const add=document.createElement("button");add.className="small-btn";add.textContent="+ Chapter";add.onclick=()=>openChapterModal(s.id);const edit=document.createElement("button");edit.className="small-btn";edit.textContent="✎";edit.onclick=()=>openSubjectModal(s.id);const del=document.createElement("button");del.className="small-btn";del.textContent="×";del.onclick=()=>deleteSubject(s.id);row.append(info,add,edit,del);list.appendChild(row)});
+ const list=$("subjectList");list.innerHTML="";
+ if(!study.subjects.length){list.innerHTML='<div class="empty-state">No subjects yet. Add your first subject.</div>';return}
+ study.subjects.forEach(s=>{
+  const done=s.chapters.filter(c=>c.completed).length,row=document.createElement("div");row.className="subject-row";
+  const info=document.createElement("div");info.className="subject-info";
+  const name=document.createElement("strong");name.textContent=s.name;
+  const small=document.createElement("small");small.textContent=done+" / "+s.chapters.length+" chapters completed";
+  info.append(name,small);
+  const add=document.createElement("button");add.className="small-btn";add.textContent="+ Chapter";add.onclick=()=>openChapterModal(s.id);
+  const edit=document.createElement("button");edit.className="small-btn";edit.textContent="✎";edit.onclick=()=>openSubjectModal(s.id);
+  const del=document.createElement("button");del.className="small-btn";del.textContent="×";del.onclick=()=>deleteSubject(s.id);
+  row.append(info,add,edit,del);list.appendChild(row);
+ });
 }
 function renderChapters(){
- const area=$("chapterArea");area.innerHTML="";if(!study.subjects.length||!totalChapters()){area.innerHTML='<div class="empty-state">Add a subject, then use + Chapter to add your syllabus.</div>';return}
- study.subjects.forEach(s=>{const h=document.createElement("h3");h.textContent=s.name;area.appendChild(h);if(!s.chapters.length){const e=document.createElement("div");e.className="empty-state";e.textContent="No chapters added yet.";area.appendChild(e)}
- s.chapters.forEach(c=>{const row=document.createElement("div");row.className="chapter-row"+(c.completed?" done":"");const check=document.createElement("input");check.type="checkbox";check.checked=!!c.completed;check.onchange=()=>toggleChapter(s.id,c.id,check.checked);const info=document.createElement("div");info.className="chapter-info";const name=document.createElement("strong");name.textContent=c.name;const small=document.createElement("small");small.textContent=c.completed?"Completed":"Pending";info.append(name,small);const status=document.createElement("span");status.className="muted";status.textContent=c.completed?"Quiz unlocked":"Not completed";const edit=document.createElement("button");edit.className="small-btn";edit.textContent="✎";edit.onclick=()=>openChapterModal(s.id,c.id);const del=document.createElement("button");del.className="small-btn";del.textContent="×";del.onclick=()=>deleteChapter(s.id,c.id);row.append(check,info,status,edit,del);area.appendChild(row)})});
+ const area=$("chapterArea");area.innerHTML="";
+ if(!study.subjects.length||!totalChapters()){area.innerHTML='<div class="empty-state">Add a subject, then use + Chapter to add your syllabus.</div>';return}
+ study.subjects.forEach(s=>{
+  const h=document.createElement("h3");h.textContent=s.name;area.appendChild(h);
+  if(!s.chapters.length){const e=document.createElement("div");e.className="empty-state";e.textContent="No chapters added yet.";area.appendChild(e)}
+  s.chapters.forEach(c=>{
+   const row=document.createElement("div");row.className="chapter-row"+(c.completed?" done":"");
+   const check=document.createElement("input");check.type="checkbox";check.checked=!!c.completed;check.onchange=()=>toggleChapter(s.id,c.id,check.checked);
+   const info=document.createElement("div");info.className="chapter-info";
+   const name=document.createElement("strong");name.textContent=c.name;
+   const small=document.createElement("small");small.textContent=c.completed?"Completed":"Pending";
+   info.append(name,small);
+   const status=document.createElement("span");status.className="muted";status.textContent=c.completed?"Quiz unlocked":"Not completed";
+   const edit=document.createElement("button");edit.className="small-btn";edit.textContent="✎";edit.onclick=()=>openChapterModal(s.id,c.id);
+   const del=document.createElement("button");del.className="small-btn";del.textContent="×";del.onclick=()=>deleteChapter(s.id,c.id);
+   row.append(check,info,status,edit,del);area.appendChild(row);
+  });
+ });
 }
 function renderSubjectProgress(){
- const el=$("subjectProgressList");el.innerHTML="";if(!study.subjects.length){el.textContent="Your subject progress will appear here.";return}
- study.subjects.forEach(s=>{const done=s.chapters.filter(c=>c.completed).length,pct=s.chapters.length?Math.round(done/s.chapters.length*100):0,wrap=document.createElement("div");wrap.className="subject-progress";const top=document.createElement("div");top.className="subject-progress-top";const n=document.createElement("span");n.textContent=s.name;const p=document.createElement("span");p.textContent=pct+"%";top.append(n,p);const track=document.createElement("div");track.className="progress-track";const fill=document.createElement("div");fill.className="progress-fill";fill.style.width=pct+"%";track.appendChild(fill);wrap.append(top,track);el.appendChild(wrap)});
+ const el=$("subjectProgressList");el.innerHTML="";
+ if(!study.subjects.length){el.textContent="Your subject progress will appear here.";return}
+ study.subjects.forEach(s=>{
+  const done=s.chapters.filter(c=>c.completed).length,pct=s.chapters.length?Math.round(done/s.chapters.length*100):0;
+  const wrap=document.createElement("div");wrap.className="subject-progress";
+  const top=document.createElement("div");top.className="subject-progress-top";
+  const n=document.createElement("span");n.textContent=s.name;
+  const p=document.createElement("span");p.textContent=pct+"%";top.append(n,p);
+  const track=document.createElement("div");track.className="progress-track";
+  const fill=document.createElement("div");fill.className="progress-fill";fill.style.width=pct+"%";
+  track.appendChild(fill);wrap.append(top,track);el.appendChild(wrap);
+ });
 }
 function renderAchievements(){
- const el=$("achievementList");el.innerHTML="";const badges=[];if(completedChapters()>=1)badges.push("🎯 First Chapter");if(completedChapters()>=5)badges.push("📚 5 Chapters");if(completedChapters()>=10)badges.push("🏅 10 Chapters");if(study.points>=100)badges.push("⭐ 100 Points");if(study.points>=500)badges.push("💎 500 Points");if(getStreak()>=3)badges.push("🔥 3-Day Streak");if(!badges.length)badges.push("Complete a chapter to earn your first badge.");badges.forEach(x=>{const b=document.createElement("span");b.className="achievement";b.textContent=x;el.appendChild(b)});
+ const el=$("achievementList");el.innerHTML="";const badges=[];
+ if(completedChapters()>=1)badges.push("🎯 First Chapter");
+ if(completedChapters()>=5)badges.push("📚 5 Chapters");
+ if(completedChapters()>=10)badges.push("🏅 10 Chapters");
+ if(study.points>=100)badges.push("⭐ 100 Points");
+ if(study.points>=500)badges.push("💎 500 Points");
+ if(getStreak()>=3)badges.push("🔥 3-Day Streak");
+ if(!badges.length)badges.push("Complete a chapter to earn your first badge.");
+ badges.forEach(x=>{const b=document.createElement("span");b.className="achievement";b.textContent=x;el.appendChild(b)});
 }
 function renderQuizSelector(){
- const select=$("quizChapterSelect"),old=select.value;select.innerHTML='<option value="">Select a completed chapter</option>';allChapters().filter(c=>c.completed).forEach(c=>{const o=new Option(c.subjectName+" — "+c.name,c.id);select.add(o)});if([...select.options].some(o=>o.value===old))select.value=old;renderQuizArea();
+ const select=$("quizChapterSelect"),old=select.value;
+ select.innerHTML='<option value="">Select a completed chapter</option>';
+ allChapters().filter(c=>c.completed).forEach(c=>select.add(new Option(c.subjectName+" — "+c.name,c.id)));
+ if([...select.options].some(o=>o.value===old))select.value=old;
+ renderQuizArea();
 }
 function renderQuizArea(){
- const id=$("quizChapterSelect").value,area=$("quizArea");area.innerHTML="";if(!id){area.innerHTML='<div class="empty-state">Complete a chapter to unlock its quiz.</div>';return}const found=findChapter(id);if(!found)return;const qs=found.chapter.questions||[];if(!qs.length){area.innerHTML='<div class="empty-state">No questions yet. Click Manage Questions to create a quiz.</div>';return}const p=document.createElement("p");p.textContent=qs.length+" questions ready for "+found.chapter.name+".";const b=document.createElement("button");b.className="study-btn primary";b.textContent="Start Chapter Quiz";b.onclick=()=>startQuiz(id,false);area.append(p,b);
+ const id=$("quizChapterSelect").value,area=$("quizArea");area.innerHTML="";
+ if(!id){area.innerHTML='<div class="empty-state">Complete a chapter to unlock its quiz.</div>';return}
+ const found=findChapter(id);if(!found)return;
+ const qs=found.chapter.questions||[];
+ if(!qs.length){area.innerHTML='<div class="empty-state">No questions yet. Click Manage Questions to create a quiz.</div>';return}
+ const p=document.createElement("p");p.textContent=qs.length+" questions ready for "+found.chapter.name+".";
+ const b=document.createElement("button");b.className="study-btn primary";b.textContent="Start Chapter Quiz";b.onclick=()=>startQuiz(id,false);area.append(p,b);
 }
-function toggleChapter(sid,cid,checked){const s=findSubject(sid),c=s?.chapters.find(x=>x.id===cid);if(!c)return;if(checked&&!c.completed){c.completed=true;if(!study.completedRewards.includes(cid)){study.completedRewards.push(cid);award(10)}}else if(!checked)c.completed=false;saveStudy();renderStudy()}
+function toggleChapter(sid,cid,checked){
+ const s=findSubject(sid),c=s?.chapters.find(x=>x.id===cid);if(!c)return;
+ if(checked&&!c.completed){c.completed=true;if(!study.completedRewards.includes(cid)){study.completedRewards.push(cid);award(10)}}
+ else if(!checked)c.completed=false;
+ saveStudy();renderStudy();
+}
 function openModal(id){$(id).classList.add("open")}
 function closeModal(id){$(id).classList.remove("open")}
 function openSubjectModal(id=null){editingSubjectId=id;$("subjectModalTitle").textContent=id?"Rename Subject":"Add Subject";$("subjectModalInput").value=id?(findSubject(id)?.name||""):"";openModal("subjectModal")}
-function saveSubject(){const name=$("subjectModalInput").value.trim();if(!name){alert("Enter a subject name.");return}if(editingSubjectId){const s=findSubject(editingSubjectId);if(s)s.name=name}else study.subjects.push({id:uid(),name,chapters:[]});saveStudy();closeModal("subjectModal");renderStudy()}
+function saveSubject(){
+ const name=$("subjectModalInput").value.trim();if(!name){alert("Enter a subject name.");return}
+ if(editingSubjectId){const s=findSubject(editingSubjectId);if(s)s.name=name}
+ else study.subjects.push({id:uid(),name,chapters:[]});
+ saveStudy();closeModal("subjectModal");renderStudy();
+}
 function deleteSubject(id){const s=findSubject(id);if(!s||!confirm("Delete "+s.name+" and all its chapters?"))return;study.subjects=study.subjects.filter(x=>x.id!==id);saveStudy();renderStudy()}
-function openChapterModal(sid,cid=null){editingSubjectId=sid;editingChapterId=cid;const s=findSubject(sid);$("chapterModalTitle").textContent=cid?"Edit Chapter":"Add Chapter";$("chapterModalInput").value=cid?(s.chapters.find(c=>c.id===cid)?.name||""):"";openModal("chapterModal")}
-function saveChapter(){const name=$("chapterModalInput").value.trim();if(!name){alert("Enter a chapter name.");return}const s=findSubject(editingSubjectId);if(!s)return;if(editingChapterId){const c=s.chapters.find(x=>x.id===editingChapterId);if(c)c.name=name}else s.chapters.push({id:uid(),name,completed:false,questions:[],bestScore:0});saveStudy();closeModal("chapterModal");renderStudy()}
-function deleteChapter(sid,cid){const s=findSubject(sid),c=s?.chapters.find(x=>x.id===cid);if(!c||!confirm("Delete chapter "+c.name+"?"))return;s.chapters=s.chapters.filter(x=>x.id!==cid);study.completedRewards=study.completedRewards.filter(x=>x!==cid);saveStudy();renderStudy()}
-function manageQuestions(){const id=$("quizChapterSelect").value;if(!id){alert("Select a completed chapter first.");return}const f=findChapter(id);if(!f)return;questionChapterId=id;$("questionChapterName").textContent=f.chapter.name+" · "+f.subject.name;["questionText","option0","option1","option2","option3"].forEach(x=>$(x).value="");renderSavedQuestions();openModal("questionModal")}
-function addQuestion(){const f=findChapter(questionChapterId);if(!f)return;const q=$("questionText").value.trim(),opts=[0,1,2,3].map(i=>$("option"+i).value.trim()),answer=Number($("correctOption").value);if(!q||opts.some(x=>!x)){alert("Fill in the question and all four options.");return}f.chapter.questions=f.chapter.questions||[];f.chapter.questions.push({id:uid(),question:q,options:opts,answer});saveStudy();["questionText","option0","option1","option2","option3"].forEach(x=>$(x).value="");renderSavedQuestions();renderQuizSelector()}
-function renderSavedQuestions(){const f=findChapter(questionChapterId),el=$("savedQuestions");el.innerHTML="";if(!f)return;(f.chapter.questions||[]).forEach((q,i)=>{const item=document.createElement("div");item.className="question-item";const t=document.createElement("div");t.textContent=(i+1)+". "+q.question;const d=document.createElement("button");d.className="small-btn";d.textContent="Delete";d.onclick=()=>{if(confirm("Delete this question?")){f.chapter.questions.splice(i,1);saveStudy();renderSavedQuestions();renderQuizSelector()}};item.append(t,d);el.appendChild(item)});if(!f.chapter.questions?.length)el.textContent="No questions added yet."}
+function openChapterModal(sid,cid=null){
+ editingSubjectId=sid;editingChapterId=cid;const s=findSubject(sid);
+ $("chapterModalTitle").textContent=cid?"Edit Chapter":"Add Chapter";
+ $("chapterModalInput").value=cid?(s.chapters.find(c=>c.id===cid)?.name||""):"";openModal("chapterModal");
+}
+function saveChapter(){
+ const name=$("chapterModalInput").value.trim();if(!name){alert("Enter a chapter name.");return}
+ const s=findSubject(editingSubjectId);if(!s)return;
+ if(editingChapterId){const c=s.chapters.find(x=>x.id===editingChapterId);if(c)c.name=name}
+ else s.chapters.push({id:uid(),name,completed:false,questions:[],bestScore:0});
+ saveStudy();closeModal("chapterModal");renderStudy();
+}
+function deleteChapter(sid,cid){
+ const s=findSubject(sid),c=s?.chapters.find(x=>x.id===cid);
+ if(!c||!confirm("Delete chapter "+c.name+"?"))return;
+ s.chapters=s.chapters.filter(x=>x.id!==cid);
+ study.completedRewards=study.completedRewards.filter(x=>x!==cid);
+ saveStudy();renderStudy();
+}
+function manageQuestions(){
+ const id=$("quizChapterSelect").value;if(!id){alert("Select a completed chapter first.");return}
+ const f=findChapter(id);if(!f)return;
+ questionChapterId=id;$("questionChapterName").textContent=f.chapter.name+" · "+f.subject.name;
+ ["questionText","option0","option1","option2","option3"].forEach(x=>$(x).value="");
+ renderSavedQuestions();openModal("questionModal");
+}
+function addQuestion(){
+ const f=findChapter(questionChapterId);if(!f)return;
+ const q=$("questionText").value.trim(),opts=[0,1,2,3].map(i=>$("option"+i).value.trim()),answer=Number($("correctOption").value);
+ if(!q||opts.some(x=>!x)){alert("Fill in the question and all four options.");return}
+ f.chapter.questions=f.chapter.questions||[];
+ f.chapter.questions.push({id:uid(),question:q,options:opts,answer});
+ saveStudy();["questionText","option0","option1","option2","option3"].forEach(x=>$(x).value="");
+ renderSavedQuestions();renderQuizSelector();
+}
+function renderSavedQuestions(){
+ const f=findChapter(questionChapterId),el=$("savedQuestions");el.innerHTML="";if(!f)return;
+ (f.chapter.questions||[]).forEach((q,i)=>{
+  const item=document.createElement("div");item.className="question-item";
+  const t=document.createElement("div");t.textContent=(i+1)+". "+q.question;
+  const d=document.createElement("button");d.className="small-btn";d.textContent="Delete";
+  d.onclick=()=>{if(confirm("Delete this question?")){f.chapter.questions.splice(i,1);saveStudy();renderSavedQuestions();renderQuizSelector()}};
+  item.append(t,d);el.appendChild(item);
+ });
+ if(!f.chapter.questions?.length)el.textContent="No questions added yet.";
+}
 function startQuiz(chapterId,revision){
- let qs=[];if(revision)qs=allChapters().filter(c=>c.completed).flatMap(c=>(c.questions||[]).map(q=>({...q,chapterName:c.subjectName+" — "+c.name})));else{const f=findChapter(chapterId);if(!f)return;qs=(f.chapter.questions||[]).map(q=>({...q,chapterName:f.chapter.name}))}
- if(!qs.length){alert("No questions available. Add your own questions first.");return}qs.sort(()=>Math.random()-.5);activeQuiz={questions:qs,revision,chapterId,index:0,score:0};renderQuizQuestion();
+ let qs=[];
+ if(revision)qs=allChapters().filter(c=>c.completed).flatMap(c=>(c.questions||[]).map(q=>({...q,chapterName:c.subjectName+" — "+c.name})));
+ else{const f=findChapter(chapterId);if(!f)return;qs=(f.chapter.questions||[]).map(q=>({...q,chapterName:f.chapter.name}))}
+ if(!qs.length){alert("No questions available. Add your own questions first.");return}
+ qs.sort(()=>Math.random()-.5);
+ activeQuiz={questions:qs,revision,chapterId,index:0,score:0};
+ renderQuizQuestion();
 }
 function renderQuizQuestion(){
- const q=activeQuiz?.questions[activeQuiz.index];if(!q)return;const area=$("quizArea");area.innerHTML="";const h=document.createElement("h3");h.textContent=(activeQuiz.revision?"Revision Quiz":"Chapter Quiz")+" · Question "+(activeQuiz.index+1)+" of "+activeQuiz.questions.length;const chapter=document.createElement("div");chapter.className="muted";chapter.textContent=q.chapterName||"";const question=document.createElement("h3");question.textContent=q.question;area.append(h,chapter,question);
- q.options.forEach((op,i)=>{const b=document.createElement("button");b.className="quiz-option";b.textContent=String.fromCharCode(65+i)+". "+op;b.onclick=()=>chooseAnswer(i);area.appendChild(b)});const feedback=document.createElement("div");feedback.id="answerFeedback";area.appendChild(feedback);
+ const q=activeQuiz?.questions[activeQuiz.index];if(!q)return;
+ const area=$("quizArea");area.innerHTML="";
+ const h=document.createElement("h3");h.textContent=(activeQuiz.revision?"Revision Quiz":"Chapter Quiz")+" · Question "+(activeQuiz.index+1)+" of "+activeQuiz.questions.length;
+ const chapter=document.createElement("div");chapter.className="muted";chapter.textContent=q.chapterName||"";
+ const question=document.createElement("h3");question.textContent=q.question;
+ area.append(h,chapter,question);
+ q.options.forEach((op,i)=>{
+  const b=document.createElement("button");b.className="quiz-option";b.textContent=String.fromCharCode(65+i)+". "+op;b.onclick=()=>chooseAnswer(i);area.appendChild(b);
+ });
+ const feedback=document.createElement("div");feedback.id="answerFeedback";area.appendChild(feedback);
 }
 function chooseAnswer(i){
- const q=activeQuiz.questions[activeQuiz.index],buttons=document.querySelectorAll("#quizArea .quiz-option");buttons.forEach(b=>b.disabled=true);const correct=i===Number(q.answer);if(correct)activeQuiz.score++;buttons.forEach((b,n)=>{if(n===Number(q.answer))b.classList.add("correct");if(n===i&&!correct)b.classList.add("wrong")});const fb=$("answerFeedback");fb.className="result";fb.textContent=correct?"✓ Correct! +5 points.":"Not quite. Correct answer: "+q.options[q.answer];const next=document.createElement("button");next.className="study-btn primary";next.style.marginTop="12px";next.textContent=activeQuiz.index===activeQuiz.questions.length-1?"Finish Quiz":"Next Question";next.onclick=()=>{activeQuiz.index++;if(activeQuiz.index<activeQuiz.questions.length)renderQuizQuestion();else finishQuiz()};fb.appendChild(document.createElement("br"));fb.appendChild(next);
+ const q=activeQuiz.questions[activeQuiz.index],buttons=document.querySelectorAll("#quizArea .quiz-option");
+ buttons.forEach(b=>b.disabled=true);
+ const correct=i===Number(q.answer);if(correct)activeQuiz.score++;
+ buttons.forEach((b,n)=>{if(n===Number(q.answer))b.classList.add("correct");if(n===i&&!correct)b.classList.add("wrong")});
+ const fb=$("answerFeedback");fb.className="result";
+ fb.textContent=correct?"✓ Correct! +5 points.":"Not quite. Correct answer: "+q.options[q.answer];
+ const next=document.createElement("button");next.className="study-btn primary";next.style.marginTop="12px";
+ next.textContent=activeQuiz.index===activeQuiz.questions.length-1?"Finish Quiz":"Next Question";
+ next.onclick=()=>{activeQuiz.index++;if(activeQuiz.index<activeQuiz.questions.length)renderQuizQuestion();else finishQuiz()};
+ fb.appendChild(document.createElement("br"));fb.appendChild(next);
 }
 function finishQuiz(){
- const quiz=activeQuiz,total=quiz.questions.length,score=quiz.score,pct=Math.round(score/total*100);award(score*5);if(quiz.revision){award(20);study.revisionHistory.unshift({date:new Date().toLocaleDateString(),score,total,percent:pct})}else{const f=findChapter(quiz.chapterId);if(f)f.chapter.bestScore=Math.max(f.chapter.bestScore||0,pct)}study.bestScore=Math.max(study.bestScore,pct);saveStudy();activeQuiz=null;renderStudy();$("quizArea").innerHTML='<div class="result"><h2>'+(quiz.revision?"Revision completed!":"Quiz completed!")+'</h2><p>You got '+score+' out of '+total+' correct ('+pct+'%).</p><p>Points earned: '+(score*5+(quiz.revision?20:0))+'</p></div>';
+ const quiz=activeQuiz,total=quiz.questions.length,score=quiz.score,pct=Math.round(score/total*100);
+ award(score*5);
+ if(quiz.revision){award(20);study.revisionHistory.unshift({date:new Date().toLocaleDateString(),score,total,percent:pct})}
+ else{const f=findChapter(quiz.chapterId);if(f)f.chapter.bestScore=Math.max(f.chapter.bestScore||0,pct)}
+ study.bestScore=Math.max(study.bestScore,pct);saveStudy();activeQuiz=null;renderStudy();
+ $("quizArea").innerHTML='<div class="result"><h2>'+(quiz.revision?"Revision completed!":"Quiz completed!")+'</h2><p>You got '+score+' out of '+total+' correct ('+pct+'%).</p><p>Points earned: '+(score*5+(quiz.revision?20:0))+'</p></div>';
 }
 function startRevision(){startQuiz(null,true)}
-function renderRevisionHistory(){const el=$("revisionHistory");el.innerHTML="";if(!study.revisionHistory.length){el.innerHTML='<div class="empty-state">No revision quizzes completed yet.</div>';return}study.revisionHistory.slice(0,10).forEach(r=>{const row=document.createElement("div");row.className="subject-row";const t=document.createElement("div");t.className="subject-info";const n=document.createElement("strong");n.textContent=r.date;const s=document.createElement("small");s.textContent=r.score+"/"+r.total+" correct";t.append(n,s);const p=document.createElement("strong");p.textContent=r.percent+"%";row.append(t,p);el.appendChild(row)})}
+function renderRevisionHistory(){
+ const el=$("revisionHistory");el.innerHTML="";
+ if(!study.revisionHistory.length){el.innerHTML='<div class="empty-state">No revision quizzes completed yet.</div>';return}
+ study.revisionHistory.slice(0,10).forEach(r=>{
+  const row=document.createElement("div");row.className="subject-row";
+  const t=document.createElement("div");t.className="subject-info";
+  const n=document.createElement("strong");n.textContent=r.date;
+  const s=document.createElement("small");s.textContent=r.score+"/"+r.total+" correct";
+  t.append(n,s);const p=document.createElement("strong");p.textContent=r.percent+"%";
+  row.append(t,p);el.appendChild(row);
+ });
+}
 
 /* EDUCATION HUB */
 const eduCourses=["B.Com General","B.Com Accounting & Finance","B.Com Computer Applications","BBA","M.Com","Banking & Finance","B.Sc Computer Science","BCA","B.Tech Computer Science","B.Sc IT","AI & Data Science","Cybersecurity","B.Sc Mathematics","B.Sc Physics","B.Sc Chemistry","Statistics","Biotechnology","Microbiology","BA Economics","BA English","Psychology","Law","Hotel Management","Agriculture"];
 const eduGroups={
-commerce:["Financial Accounting","Business Law","Economics","Business Mathematics","Management","Taxation"],
-computer:["Programming","Data Structures","Database Management","Computer Networks","Operating Systems","Web Development"],
-maths:["Algebra","Calculus","Statistics","Differential Equations"],
-science:["Physics","Chemistry","Biology","Research Methods"],
-arts:["Core Subject 1","Core Subject 2","Elective Subject","Research Methods"]
+ commerce:["Financial Accounting","Business Law","Economics","Business Mathematics","Management","Taxation"],
+ computer:["Programming","Data Structures","Database Management","Computer Networks","Operating Systems","Web Development"],
+ maths:["Algebra","Calculus","Statistics","Differential Equations"],
+ science:["Physics","Chemistry","Biology","Research Methods"],
+ arts:["Core Subject 1","Core Subject 2","Elective Subject","Research Methods"]
 };
 function setOptions(el,items,first){el.innerHTML="";el.add(new Option(first,""));items.forEach(x=>el.add(new Option(x,x)))}
 function eduCourseChanged(){
  const school=$("eduLevel").value==="school";let subjects;
  if(school)subjects=["Mathematics","Science","English","Social Science","Tamil","Computer Science"];
- else{const c=$("eduCourse").value.toLowerCase();if(/commerce|bba|banking|accounting|m.com/.test(c))subjects=eduGroups.commerce;else if(/computer|bca|technology|data|cyber|b.sc it/.test(c))subjects=eduGroups.computer;else if(/math|statistics/.test(c))subjects=eduGroups.maths;else if(/physics|chemistry|biotechnology|microbiology|agriculture/.test(c))subjects=eduGroups.science;else subjects=eduGroups.arts}
- setOptions($("eduSubject"),subjects,"Select subject");setOptions($("eduChapter"),[],"Select subject first");$("eduSelected").textContent="Choose a chapter first.";
+ else{
+  const c=$("eduCourse").value.toLowerCase();
+  if(/commerce|bba|banking|accounting|m.com/.test(c))subjects=eduGroups.commerce;
+  else if(/computer|bca|technology|data|cyber|b.sc it/.test(c))subjects=eduGroups.computer;
+  else if(/math|statistics/.test(c))subjects=eduGroups.maths;
+  else if(/physics|chemistry|biotechnology|microbiology|agriculture/.test(c))subjects=eduGroups.science;
+  else subjects=eduGroups.arts;
+ }
+ setOptions($("eduSubject"),subjects,"Select subject");
+ setOptions($("eduChapter"),[],"Select subject first");
+ $("eduSelected").textContent="Choose a chapter first.";
 }
-$("eduLevel").onchange=()=>{const school=$("eduLevel").value==="school";setOptions($("eduCourse"),school?Array.from({length:12},(_,i)=>"Class "+(i+1)):eduCourses,"Select class or degree");setOptions($("eduBoard"),school?["CBSE","ICSE","Tamil Nadu State Board","Other State Board","Other"]:["Select your university","Other University"],"Select board / university");setOptions($("eduSubject"),[],"Select class or degree first");setOptions($("eduChapter"),[],"Select subject first")};
+$("eduLevel").onchange=()=>{
+ const school=$("eduLevel").value==="school";
+ setOptions($("eduCourse"),school?Array.from({length:12},(_,i)=>"Class "+(i+1)):eduCourses,"Select class or degree");
+ setOptions($("eduBoard"),school?["CBSE","ICSE","Tamil Nadu State Board","Other State Board","Other"]:["Select your university","Other University"],"Select board / university");
+ setOptions($("eduSubject"),[],"Select class or degree first");
+ setOptions($("eduChapter"),[],"Select subject first");
+};
 $("eduCourse").onchange=eduCourseChanged;
 $("eduSubject").onchange=()=>{
  const s=$("eduSubject").value.toLowerCase();let topics;
@@ -320,20 +674,60 @@ $("eduSubject").onchange=()=>{
  else topics=["Introduction","Core Concepts","Applications","Revision"];
  setOptions($("eduChapter"),topics,"Select a chapter");
 };
-$("eduChapter").onchange=()=>{$("eduSelected").textContent=[$("eduCourse").value,$("eduBoard").value,$("eduSubject").value,$("eduChapter").value].filter(Boolean).join(" · ");$("eduQuestionOutput").textContent="Choose a question type to see its practice format."};
-window.eduQuestion=marks=>{if(!$("eduChapter").value){alert("Select a chapter first.");return}$("eduQuestionOutput").textContent=marks+"-mark practice for "+$("eduChapter").value+". Use your textbook or teacher's question bank for verified questions."};
-function openSafeLink(id){const u=$(id).value.trim();try{const url=new URL(u);if(url.protocol!=="https:")throw new Error();window.open(url.href,"_blank","noopener,noreferrer")}catch{alert("Enter a valid HTTPS link.")}}
-$("eduOpenPdf").onclick=()=>openSafeLink("eduPdf");$("eduOpenPaper").onclick=()=>openSafeLink("eduPaperLink");
-$("eduBuildExam").onclick=()=>{const marks=Number($("eduTotalMarks").value);if(!Number.isInteger(marks)||marks<1||marks>500){alert("Enter marks from 1 to 500.");return}const plan=[2,3,4,5,10].map(m=>({m,n:Math.floor(marks/m)})).filter(x=>x.n);$("eduExamOutput").textContent="Total marks: "+marks+" | "+plan.map(x=>x.n+" × "+x.m+" marks = "+x.n*x.m).join(" | ")+" | Practice structure only; not an official exam blueprint."};
+$("eduChapter").onchange=()=>{
+ $("eduSelected").textContent=[$("eduCourse").value,$("eduBoard").value,$("eduSubject").value,$("eduChapter").value].filter(Boolean).join(" · ");
+ $("eduQuestionOutput").textContent="Choose a question type to see its practice format.";
+};
+window.eduQuestion=marks=>{
+ if(!$("eduChapter").value){alert("Select a chapter first.");return}
+ $("eduQuestionOutput").textContent=marks+"-mark practice for "+$("eduChapter").value+". Use your textbook or teacher's question bank for verified questions.";
+};
+function openSafeLink(id){
+ const u=$(id).value.trim();
+ try{const url=new URL(u);if(url.protocol!=="https:")throw new Error();window.open(url.href,"_blank","noopener,noreferrer")}
+ catch{alert("Enter a valid HTTPS link.")}
+}
+$("eduOpenPdf").onclick=()=>openSafeLink("eduPdf");
+$("eduOpenPaper").onclick=()=>openSafeLink("eduPaperLink");
+$("eduBuildExam").onclick=()=>{
+ const marks=Number($("eduTotalMarks").value);
+ if(!Number.isInteger(marks)||marks<1||marks>500){alert("Enter marks from 1 to 500.");return}
+ const plan=[2,3,4,5,10].map(m=>({m,n:Math.floor(marks/m)})).filter(x=>x.n);
+ $("eduExamOutput").textContent="Total marks: "+marks+" | "+plan.map(x=>x.n+" × "+x.m+" marks = "+x.n*x.m).join(" | ")+" | Practice structure only; not an official exam blueprint.";
+};
 
 /* BUTTONS */
-$("newChatButton").onclick=newChat;$("codingStudioButton").onclick=()=>showScreen("codingScreen");$("studyGoalsButton").onclick=()=>{showScreen("studyScreen");renderStudy()};$("educationButton").onclick=()=>showScreen("educationScreen");$("archivedButton").onclick=showArchived;
-$("sendButton").onclick=sendMessage;$("userInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});$("userInput").addEventListener("input",function(){this.style.height="auto";this.style.height=Math.min(this.scrollHeight,150)+"px"});
-$("backToChatButton").onclick=()=>showScreen("chatScreen");$("language").onchange=changeLanguage;$("runCodeButton").onclick=runCode;$("clearCodeButton").onclick=clearCode;
-$("addSubjectButton").onclick=()=>openSubjectModal();$("quickAddSubject").onclick=()=>{const v=$("subjectInput").value.trim();if(!v)return;study.subjects.push({id:uid(),name:v,chapters:[]});$("subjectInput").value="";saveStudy();renderStudy()};$("subjectInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("quickAddSubject").click()});
-$("saveSubjectButton").onclick=saveSubject;$("saveChapterButton").onclick=saveChapter;$("quizChapterSelect").onchange=renderQuizArea;$("manageQuestionsButton").onclick=manageQuestions;$("addQuestionButton").onclick=addQuestion;$("startRevisionButton").onclick=startRevision;
-document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>closeModal(b.dataset.close));document.querySelectorAll(".modal-backdrop").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
-renderHistory();changeLanguage();renderStudy();
+$("newChatButton").onclick=newChat;
+$("codingStudioButton").onclick=()=>showScreen("codingScreen");
+$("studyGoalsButton").onclick=()=>{showScreen("studyScreen");renderStudy()};
+$("educationButton").onclick=()=>showScreen("educationScreen");
+$("archivedButton").onclick=showArchived;
+$("sendButton").onclick=sendMessage;
+$("userInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
+$("userInput").addEventListener("input",function(){this.style.height="auto";this.style.height=Math.min(this.scrollHeight,150)+"px"});
+$("backToChatButton").onclick=()=>showScreen("chatScreen");
+$("language").onchange=changeLanguage;
+$("runCodeButton").onclick=runCode;
+$("clearCodeButton").onclick=clearCode;
+$("addSubjectButton").onclick=()=>openSubjectModal();
+$("quickAddSubject").onclick=()=>{
+ const v=$("subjectInput").value.trim();if(!v)return;
+ study.subjects.push({id:uid(),name:v,chapters:[]});
+ $("subjectInput").value="";saveStudy();renderStudy();
+};
+$("subjectInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("quickAddSubject").click()});
+$("saveSubjectButton").onclick=saveSubject;
+$("saveChapterButton").onclick=saveChapter;
+$("quizChapterSelect").onchange=renderQuizArea;
+$("manageQuestionsButton").onclick=manageQuestions;
+$("addQuestionButton").onclick=addQuestion;
+$("startRevisionButton").onclick=startRevision;
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
+document.querySelectorAll(".modal-backdrop").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
+
+renderHistory();
+changeLanguage();
+renderStudy();
 </script>
 </body>
 </html>
